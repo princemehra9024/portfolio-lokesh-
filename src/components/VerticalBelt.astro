@@ -1,0 +1,215 @@
+---
+// VerticalBelt.astro - A beautiful vertical scrolling conveyor belt on the left side
+---
+
+<div class="vertical-belt" aria-hidden="true">
+  <div class="belt-track">
+    <!-- First set of items -->
+    <div class="belt-item">
+      <span class="belt-icon">✦</span>
+      <span class="belt-word">Design</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">◈</span>
+      <span class="belt-word">Code</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">❋</span>
+      <span class="belt-word">Create</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">⬡</span>
+      <span class="belt-word">Build</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">✦</span>
+      <span class="belt-word">Develop</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">◈</span>
+      <span class="belt-word">Innovate</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">❋</span>
+      <span class="belt-word">Ship</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">⬡</span>
+      <span class="belt-word">Launch</span>
+    </div>
+
+    <!-- Duplicate set for seamless loop -->
+    <div class="belt-item">
+      <span class="belt-icon">✦</span>
+      <span class="belt-word">Design</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">◈</span>
+      <span class="belt-word">Code</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">❋</span>
+      <span class="belt-word">Create</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">⬡</span>
+      <span class="belt-word">Build</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">✦</span>
+      <span class="belt-word">Develop</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">◈</span>
+      <span class="belt-word">Innovate</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">❋</span>
+      <span class="belt-word">Ship</span>
+    </div>
+    <div class="belt-item">
+      <span class="belt-icon">⬡</span>
+      <span class="belt-word">Launch</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .vertical-belt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 48px;
+    height: 100vh;
+    z-index: 100;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* Glassmorphism panel */
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+
+    /* Top & bottom fade masks */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+  }
+
+  /* Subtle glow line on the right edge */
+  .vertical-belt::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(255, 51, 102, 0.5) 30%,
+      rgba(0, 0, 0, 0.3) 70%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .belt-track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    animation: scroll-up 18s linear infinite;
+    will-change: transform;
+  }
+
+  .belt-track:hover {
+    animation-play-state: paused;
+  }
+
+  .belt-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 14px 0;
+    cursor: default;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .belt-item:hover .belt-icon {
+    color: #ff3366;
+    transform: scale(1.4) rotate(20deg);
+  }
+
+  .belt-item:hover .belt-word {
+    color: #ff3366;
+    letter-spacing: 0.15em;
+  }
+
+  .belt-icon {
+    font-size: 12px;
+    color: #000;
+    opacity: 0.5;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    line-height: 1;
+  }
+
+  .belt-word {
+    font-family: 'Inter', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #333;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    transition: all 0.3s ease;
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  /* Dot separators between items */
+  .belt-item::after {
+    content: "";
+    display: block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.15);
+    margin-top: 4px;
+  }
+
+  @keyframes scroll-up {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-50%);
+    }
+  }
+
+  /* Hide on small screens */
+  @media (max-width: 768px) {
+    .vertical-belt {
+      display: none;
+    }
+  }
+</style>
